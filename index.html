@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace gestion · PRAGA Assurances</title>
+<link rel="preload" href="https://pragaassurances.github.io/notices-et-simulateurs/fonts/raleway-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Raleway';font-style:normal;font-weight:100 900;font-display:swap;src:url("https://pragaassurances.github.io/notices-et-simulateurs/fonts/raleway-latin-wght-normal.woff2") format("woff2");}</style>
+<script>
+/* ======================================================================
+   ESPACE GESTION — page d'accueil interne des gestionnaires
+   Pour ajouter un outil ou un document : copier une ligne ci-dessous
+   (de « { » à « }, »), la coller juste en dessous et l'adapter.
+   - OUTILS : titre, description, adresse, interne (true = réservé aux
+     gestionnaires, false = aussi utilisé par les assurés).
+   - DOCUMENTS : titre, catégorie, nom exact du PDF dans le dossier
+     « documents » du dépôt notices-et-simulateurs.
+   ====================================================================== */
+const OUTILS = [
+  { titre: "Simulateur MALI",                    desc: "Cotisation familiale PRAGA 100 % MALI à partir de la rente d'invalidité, date de fermeture du contrat", url: "https://pragaassurances.github.io/simulateur-mali/", interne: true },
+  { titre: "Fiche de liquidation · Réversion",   desc: "Statuts, périodes, allocation de réversion et cotisations du conjoint survivant", url: "https://pragaassurances.github.io/fiche-liquidation-reversion/", interne: true },
+  { titre: "Simulateur Agent Général",           desc: "PRAGA 100 %, Rente de conjoint survivant et Rente éducation, à partir des commissions", url: "https://pragaassurances.github.io/simulateur-agent-general/", interne: false },
+  { titre: "Simulateur SUP-PRAGA",               desc: "Surcomplémentaire : options 200 % et 300 %, selon l'âge de chaque bénéficiaire", url: "https://pragaassurances.github.io/simulateur-sup-praga/", interne: false },
+  { titre: "Simulateur PRAGASENIOR",             desc: "Formules 100 %, 200 % et 300 %, selon l'âge de l'adhérent et de ses proches", url: "https://pragaassurances.github.io/simulateur-pragasenior/", interne: false },
+];
+const DOSSIER_DOCS = "https://pragaassurances.github.io/notices-et-simulateurs/documents/";
+const DOCUMENTS = [
+  { titre: "Notice d'information Prévoyance Stagiaires",  cat: "Notices d'information",  fichier: "Notice_Prevoyance_Stagiaires.pdf" },
+  { titre: "Notice d'information PRAGA 100 %",                  cat: "Notices d'information",  fichier: "Notice_PRAGA_100.pdf" },
+  { titre: "Notice d'information Rente de conjoint survivant",  cat: "Notices d'information",  fichier: "Notice_Rente_conjoint_survivant.pdf" },
+  { titre: "Notice d'information Rente éducation",              cat: "Notices d'information",  fichier: "Notice_Rente_education.pdf" },
+  { titre: "Notice d'information SUP-PRAGA",                    cat: "Notices d'information",  fichier: "Notice_SUP-PRAGA.pdf" },
+  { titre: "Notice d'information PRAGASENIOR",                  cat: "Notices d'information",  fichier: "Notice_PRAGASENIOR.pdf" },
+  { titre: "Tableau de garanties PRAGA 100 %",                  cat: "Tableaux de garanties",  fichier: "Garanties_PRAGA_100.pdf" },
+  { titre: "Tableau de garanties SUP-PRAGA",                    cat: "Tableaux de garanties",  fichier: "Garanties_SUP-PRAGA.pdf" },
+  { titre: "Tableau de garanties PRAGASENIOR",                  cat: "Tableaux de garanties",  fichier: "Garanties_PRAGASENIOR.pdf" },
+];
+</script>
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --blue:#233C7D; --blue-dark:#1A2D60; --blue-mid:#2E4E9F;
+    --blue-pale:#EBF0FA; --blue-light:#C6D2EE;
+    --fuchsia:#C42873; --fuchsia-dark:#9E1F5C;
+    --fuchsia-pale:#FAEAF2; --fuchsia-light:#F0C0D8;
+    --n900:#1C1C1E; --n700:#3A3A3C; --n500:#636366;
+    --n300:#C7C7CC; --n100:#F2F2F7; --n50:#F8F8FB; --white:#FFFFFF;
+    --r-sm:6px; --r-md:10px; --r-lg:16px;
+    --shadow:0 2px 12px rgba(35,60,125,0.08),0 1px 3px rgba(35,60,125,0.05);
+  }
+  html { font-size:16px; }
+  body { font-family:'Raleway',Arial,sans-serif; font-variant-numeric:lining-nums; background:var(--n100); color:var(--n900); line-height:1.6; min-height:100vh; }
+
+  .hero { background:var(--blue); padding:3rem 2rem 3.75rem; text-align:center; position:relative; overflow:hidden; }
+  .hero-deco { position:absolute; border-radius:50%; background:rgba(255,255,255,0.04); pointer-events:none; }
+  .d1 { width:320px; height:320px; top:-120px; right:-80px; }
+  .d2 { width:200px; height:200px; bottom:-90px; left:-50px; }
+  .hero-eyebrow { display:inline-block; border:1px solid rgba(196,40,115,0.5); background:rgba(196,40,115,0.12); color:#F0A0CC; font-size:10px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; padding:5px 16px; border-radius:20px; margin-bottom:1.1rem; }
+  .hero h1 { font-size:clamp(1.6rem,4vw,2.25rem); font-weight:700; color:var(--white); margin-bottom:0.6rem; line-height:1.25; }
+  .hero h1 span { color:#F0A0CC; }
+  .hero p { font-size:0.975rem; color:rgba(255,255,255,0.7); max-width:520px; margin:0 auto; }
+
+  .main { max-width:860px; margin:0 auto; padding:2.5rem 1.5rem 4rem; }
+
+  .step { display:flex; align-items:center; gap:10px; font-size:0.72rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:0.14em; margin:0 0 1rem; }
+  .step .num { width:24px; height:24px; border-radius:12px; background:var(--blue); color:var(--white); display:flex; align-items:center; justify-content:center; font-size:0.75rem; letter-spacing:0; }
+
+  .card { background:var(--white); border-radius:var(--r-lg); box-shadow:var(--shadow); border:1px solid rgba(35,60,125,0.07); padding:1.5rem 1.6rem; margin-bottom:1.25rem; }
+  .card-title { font-size:0.72rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:0.14em; margin-bottom:0.4rem; }
+  .card-lead { font-size:0.875rem; color:var(--n500); margin-bottom:1.1rem; }
+
+  .docs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .doc { display:flex; align-items:center; gap:12px; padding:12px 14px; border:1.5px solid var(--n100); border-radius:var(--r-md); text-decoration:none; color:var(--n900); transition:border-color .15s, background .15s; }
+  .docs .doc:only-child { grid-column:1 / -1; }
+  .doc:hover { border-color:var(--fuchsia-light); background:var(--fuchsia-pale); }
+  .doc .pdf { width:38px; height:38px; flex-shrink:0; border-radius:8px; background:var(--fuchsia-pale); color:var(--fuchsia); font-size:0.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; letter-spacing:.04em; }
+  .doc b { display:block; font-size:0.9rem; font-weight:600; line-height:1.35; }
+  .doc span.sub { display:block; font-size:0.76rem; color:var(--n500); }
+  .doc .dl { margin-left:auto; flex-shrink:0; }
+  .doc .dl svg { width:18px; height:18px; stroke:var(--fuchsia); fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  .sims { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .sim { display:flex; flex-direction:column; gap:6px; padding:1.1rem 1.2rem; border-radius:var(--r-md); background:var(--blue); color:var(--white); text-decoration:none; transition:background .15s; position:relative; }
+  .sim:hover { background:var(--blue-dark); }
+  .sim b { font-size:1rem; line-height:1.3; padding-right:28px; }
+  .sim span { font-size:0.8rem; color:rgba(255,255,255,0.75); line-height:1.45; }
+  .sim .go { position:absolute; right:16px; top:16px; font-size:1.3rem; line-height:1; color:#F0A0CC; font-weight:700; }
+  .sim.single { grid-column:1 / -1; }
+
+
+  .sim { min-height:118px; }
+  .sim .tag { align-self:flex-start; font-size:0.62rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; padding:2px 8px; border-radius:10px; background:rgba(255,255,255,0.14); color:#fff; margin-top:auto; }
+  .sim.interne { background:var(--blue-pale); border:1.5px solid var(--blue-light); color:var(--blue-dark); }
+  .sim.interne span { color:var(--n700); }
+  .sim.interne .tag { background:var(--white); color:var(--blue); border:1px solid var(--blue-light); }
+  .sim.interne:hover { background:#DDE5F5; }
+  .sim.interne .go { color:var(--blue); }
+  .sub-title { font-size:0.8rem; font-weight:700; color:var(--n700); margin:1.1rem 0 0.6rem; }
+  .sub-title:first-of-type { margin-top:0; }
+  .doc > span:nth-child(2) { min-width:0; } .doc span.sub { overflow-wrap:anywhere; }
+  .foot { text-align:center; font-size:0.8rem; color:var(--n500); margin-top:2rem; line-height:1.6; }
+  @media(max-width:700px){ .docs, .sims { grid-template-columns:1fr; } .card { padding:1.25rem; } .main { padding:1.75rem 1rem 3rem; } .sim { min-height:0; } }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-deco d1"></div>
+  <div class="hero-deco d2"></div>
+  <span class="hero-eyebrow">PRAGA Assurances · Usage interne</span>
+  <h1>Espace <span>gestion</span></h1>
+  <p>Tous les simulateurs, fiches et documents d'information à portée de clic.</p>
+</section>
+
+<main class="main">
+
+  <div class="step"><span class="num">1</span>Simulateurs et fiches</div>
+  <div class="card">
+    <p class="card-lead">Les outils en bleu clair sont réservés aux gestionnaires ; les outils en bleu foncé sont aussi ceux que les assurés utilisent depuis leur espace personnel.</p>
+    <div class="sims" id="outils"></div>
+  </div>
+
+  <div class="step"><span class="num">2</span>Documents d'information</div>
+  <div class="card" id="documents"></div>
+
+  <p class="foot">Page interne PRAGA Assurances, à ne pas communiquer aux assurés.<br>Les documents sont toujours ceux en vigueur : ils sont mis à jour à la source.</p>
+</main>
+
+<script>
+(function () {
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c]);
+  document.getElementById('outils').innerHTML = OUTILS.map(o =>
+    `<a class="sim${o.interne ? ' interne' : ''}" href="${esc(o.url)}" target="_blank" rel="noopener">` +
+    `<span class="go">›</span><b>${esc(o.titre)}</b><span>${esc(o.desc)}</span>` +
+    `<span class="tag">${o.interne ? 'Usage interne' : 'Aussi pour les assurés'}</span></a>`).join('');
+  const DL = '<span class="dl"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></span>';
+  const cats = [...new Set(DOCUMENTS.map(d => d.cat))];
+  document.getElementById('documents').innerHTML = cats.map(c =>
+    `<div class="sub-title">${esc(c)}</div><div class="docs">` +
+    DOCUMENTS.filter(d => d.cat === c).map(d =>
+      `<a class="doc" href="${DOSSIER_DOCS + encodeURIComponent(d.fichier)}" target="_blank" rel="noopener"><span class="pdf">PDF</span>` +
+      `<span><b>${esc(d.titre)}</b></span>${DL}</a>`).join('') + '</div>').join('');
+})();
+</script>
+</body>
+</html>
